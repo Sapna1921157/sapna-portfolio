@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sapna Kumari portfolio</title>
-<meta name="claude:search" content="Personal portfolio website of Sapna Kumari, a full-stack developer, styled as a railway journey with a yellow station signboard and an illustrated train. Visitors pick stations to see experience and education, tap skills on train coaches, open projects on a departure board, try a role-based approval demo and draft an email on a ticket. Also: resume site, CV page.">
-<meta name="description" content="Sapna Kumari, full-stack developer working with .NET Core, Node.js, Angular and SQL Server.">
+<meta name="description" content="Sapna Kumari is a full-stack developer working with .NET Core, Node.js, Angular and SQL Server. See live projects, sample code and an interactive demo.">
+<link rel="canonical" href="https://sapna1921157.github.io/sapna-portfolio/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231b1a17'/%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='%23ffd21f'/%3E%3Cpath d='M21 11q-1-3-5-3t-5 4 5 4 5 4-5 4-5-3' fill='none' stroke='%231b1a17' stroke-width='3.500'/%3E%3C/svg%3E">
+<meta property="og:type" content="profile"><meta property="og:title" content="Sapna Kumari, full-stack developer"><meta property="og:description" content=".NET Core, Node.js, Angular and SQL Server. Live projects, sample code and an interactive demo."><meta property="og:url" content="https://sapna1921157.github.io/sapna-portfolio/"><meta property="og:image" content="https://sapna1921157.github.io/sapna-portfolio/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sapna Kumari","jobTitle":"Full-Stack Developer","url":"https://sapna1921157.github.io/sapna-portfolio/","worksFor":{"@type":"Organization","name":"Delhi Technological University"},"alumniOf":"Guru Nanak Dev Engineering College","knowsAbout":[".NET Core","Node.js","Angular","SQL Server","REST APIs"],"sameAs":["https://github.com/Sapna1921157","https://www.linkedin.com/in/sapna-kumari-471549217/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Khand:wght@500;600;700&family=Mukta:wght@400;500;700&family=Mukta+Mahee:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -131,10 +134,40 @@ footer{padding-block:24px;background:var(--red2);color:#fff}
 .coach{grid-template-columns:minmax(0,1fr);gap:0}.ticket aside{border-left:0;border-top:3px dashed #a99c78}
 summary{grid-template-columns:minmax(0,1fr) auto 20px;gap:4px 12px}summary b{grid-column:1}summary span{grid-column:1/-1;grid-row:2;font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* first screen */
+.scene{height:clamp(450px,62svh,520px)}.posts{height:112px}.plate p span{display:block;font-weight:500;font-size:17px}
+.plat .in{grid-template-columns:minmax(0,1fr) auto}@media(min-width:1000px){.cta{flex-wrap:nowrap}.cta .btn{white-space:nowrap;padding-inline:18px}}
+nav .cv{margin-left:auto;background:var(--board);color:#1b1a17;font-weight:700;border-radius:6px;min-height:36px;padding:5px 14px;margin-block:5px;border:0}
+/* work */
+.dep h3{font-size:clamp(30px,4vw,42px)}.dep a:not(.btn){color:var(--board)}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--teal2);border-radius:12px;padding:clamp(18px,3vw,40px);margin-bottom:24px}
+.at{color:var(--board);font-weight:700;margin-bottom:6px}.proj h3+p,.small h3+p{margin-top:10px}.dep li::marker{color:var(--board)}.tech{margin-top:14px;color:#c5e2e0;font-weight:500}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.dep .btn{border-color:#fff}.dep .btn.p{background:var(--board);border-color:var(--board);color:#1b1a17}
+.proj img{display:block;width:100%;height:auto;border-radius:8px}
+.small{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.small>div{background:var(--teal2);border-radius:12px;padding:clamp(18px,3vw,34px)}.small h3{font-size:30px}
+.stack{display:grid;justify-items:center;text-align:center;line-height:1.3}.stack>div{width:100%;background:#fff7df;color:#1b1a17;border-radius:8px;padding:12px 14px}.stack b{display:block;font:700 24px/1.15 Khand,sans-serif}
+.stack>i{position:relative;width:4px;height:34px;background:#7fb3b1}.stack>i::after{content:"";position:absolute;left:-4px;top:0;width:12px;height:12px;border-radius:50%;background:var(--board);animation:drop 1.8s linear infinite}
+.stack>i:nth-of-type(2)::after{animation-delay:.6s}.stack .mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:none;padding:0}.mods span{background:var(--board);border-radius:8px;padding:12px 4px;font-weight:700}
+@keyframes drop{0%{transform:none;opacity:0}20%,80%{opacity:1}100%{transform:translateY(22px);opacity:0}}
+/* code walk */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.steps button{min-height:58px;border:0;border-bottom:6px solid var(--line);background:none;font:700 clamp(18px,2.4vw,27px)/1.1 Khand,sans-serif;padding:8px 2px;transition:border-color .3s}.steps button[aria-selected=true]{border-color:var(--red);color:var(--redt)}
+.walk{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(20px,4vw,48px);margin-top:26px;align-items:start}.walk h3+p{margin-top:10px}
+pre{margin:0;background:#1b1a17;color:#f4efe2;border-radius:10px;padding:20px 22px;overflow-x:auto;font:15px/1.6 Consolas,"SF Mono",Menlo,monospace;min-height:374px}pre .k{color:#ffd21f}pre .s{color:#8fe0b4}
+/* skills, two coaches side by side */
+#coaches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}#coaches .coach{grid-template-columns:minmax(0,1fr);align-content:start;gap:0}#coaches .coach:last-child{grid-column:1/-1}
+@media(max-width:800px){.plat .in,.proj,.small,.walk,#coaches{grid-template-columns:minmax(0,1fr)}pre{min-height:0;font-size:14px;padding:16px}.scene{height:400px}}
+@media(prefers-reduced-motion:reduce){.stack>i::after{animation:none;top:11px}}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.proj,.small>div,.stone,.creds div{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}nav::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:#fff;transform-origin:0 0;animation:far linear both;animation-timeline:scroll()}}}
+@keyframes rise{from{opacity:.25;transform:translateY(36px)}}@keyframes far{from{transform:scaleX(0)}}
+@media(max-width:380px){.plate{padding:14px 12px 12px}.plate h1{font-size:40px}.mods span{font-size:14px;padding-inline:2px}.stack .mods{gap:5px}}
+@media(max-width:800px){.scene{height:424px}}
+@media(max-width:560px){.steps{gap:4px}.steps button{font-size:17px;padding-inline:0}.mods span{font-size:14px;padding-inline:0}.stack .mods{gap:5px}}
+@media(max-width:340px){.steps button{font-size:15px}.mods span{font-size:13px}.stone span{padding-inline:6px;font-size:15px}}
+@media(max-width:340px){.steps{grid-template-columns:repeat(5,auto)}}
 </style>
 </head>
 <body>
-<nav aria-label="Sections"><div><a href="#top">Home</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#demo">Try a demo</a><a href="#contact">Contact</a></div></nav>
+<nav aria-label="Sections"><div><a href="#projects">Work</a><a href="#code">Code</a><a href="#demo">Demo</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a class="cv" href="Sapna-Kumari-Resume.pdf">Resume</a></div></nav>
 <main>
 <header id="top">
 <div class="scene">
@@ -149,28 +182,28 @@ summary{grid-template-columns:minmax(0,1fr) auto 20px;gap:4px 12px}summary b{gri
 <g stroke="#4b5558" fill="none"><path d="M0 330Q200 344 400 330T800 330T1200 330T1600 330" stroke-width="2"/><path d="M0 352H1600" stroke-width="2"/><path d="M400 548V306M1200 548V306" stroke-width="9"/><path d="M400 318H450M1200 318H1250" stroke-width="5"/></g>
 <g id="train"></g>
 </svg>
-<div class="sign"><div class="plate"><div class="pa" lang="pa">ਸਪਨਾ ਕੁਮਾਰੀ</div><div class="hi" lang="hi">सपना कुमारी</div><h1>Sapna Kumari</h1><p>Full-stack developer</p></div><div class="posts"><i></i><i></i></div></div>
+<div class="sign"><div class="plate"><div class="pa" lang="pa">ਸਪਨਾ ਕੁਮਾਰੀ</div><div class="hi" lang="hi">सपना कुमारी</div><h1>Sapna Kumari</h1><p>Full-stack developer<span>.NET Core, Node.js, Angular, SQL Server</span></p></div><div class="posts"><i></i><i></i></div></div>
 </div>
 <div class="edge"></div>
-<div class="band plat"><div class="in"><p>I build secure, scalable web applications for government and enterprise clients, and own features from requirement gathering and schema design through APIs, frontend and deployment.</p><div class="cta"><a class="btn p" href="#projects">See my projects</a><a class="btn" href="#contact">Get in touch</a></div></div></div>
+<div class="band plat"><div class="in"><p>I take features from the first conversation to production: database, API and screens. I have done this for government and enterprise clients at CDAC Mohali, and now at Delhi Technological University.</p><div class="cta"><a class="btn p" href="#projects">See my work</a><a class="btn" href="Sapna-Kumari-Resume.pdf">Download resume</a><a class="btn" href="#contact">Get in touch</a></div></div></div>
 </header>
 
 <section class="band"><div class="in stones">
 <div class="stone"><b>2.5+</b><span>years of professional experience</span></div>
 <div class="stone"><b>10+</b><span>RESTful APIs designed and shipped at CDAC</span></div>
 <div class="stone"><b>12+</b><span>tables in normalised schemas at CDAC</span></div>
-<div class="stone"><b>8.79</b><span>CGPA out of 10, B.Tech. IT</span></div>
+<div class="stone"><b>13</b><span>months from intern to project associate at CDAC</span></div>
 </div></section>
 
-<section class="band" id="journey" style="padding-top:0"><div class="in">
-<h2>Ludhiana to Delhi, by way of Mohali</h2><p class="lead">Choose a station to see what I did there.</p>
-<div class="rail" role="tablist" aria-label="Career stations"><svg id="mini" viewBox="0 0 112 56" aria-hidden="true"><path d="M4 8H84Q104 10 108 40V46H4Z" fill="#c8202b"/><path d="M4 30H106L108 38H4Z" fill="#ffe9b0"/><path d="M12 14H28V26H12ZM34 14H50V26H34ZM56 14H72V26H56ZM80 14H86Q94 16 97 26H80Z" fill="#dff3f2"/><g fill="#2b2b2a"><circle cx="20" cy="48" r="7"/><circle cx="38" cy="48" r="7"/><circle cx="74" cy="48" r="7"/><circle cx="92" cy="48" r="7"/></g></svg></div>
-<div class="stop" id="stop" role="tabpanel" aria-live="polite"></div>
-</div></section>
+<section class="band dep" id="projects"><div class="in"><h2>Selected work</h2><p class="lead">What each one is for, what I did, and where you can try it.</p>
+<article class="proj"><div><p class="at">Delhi Technological University, in progress</p><h3>MiniERP</h3><p>An in-house system that replaces manual processes in the R&amp;D department, bringing inventory, users and reports into one place.</p><ul><li>I design the REST APIs and the SQL Server database behind them.</li><li>I build the Angular screens, with a separate dashboard for each type of user.</li><li>I work directly with the people who use it, and improve it release by release.</li></ul><p class="tech">Angular, Node.js, Express.js, SQL Server</p></div>
+<div class="stack" role="img" aria-label="Angular dashboards call a Node.js REST API with inventory, user and report modules, which stores data in SQL Server"><div><b>Dashboards for each role</b>Angular</div><i></i><div><b>REST API with access checks</b>Node.js, Express.js</div><i></i><div class="mods"><span>Inventory</span><span>Users</span><span>Reports</span></div><i></i><div><b>One database</b>SQL Server</div></div></article>
+<article class="proj"><a href="https://sapna1921157.github.io/mausam-chess/" target="_blank" rel="noopener"><img src="chess.jpg" width="1000" height="645" loading="lazy" alt="Mausam chess: the board in the middle of a famous game, with the move list beside it"></a><div><p class="at">Personal project, live</p><h3>Mausam chess</h3><p>A complete chess game in the browser, where every piece is a kind of weather and every capture has its own animation.</p><ul><li>The computer opponent thinks in a background thread, so the board stays smooth.</li><li>Play with clocks, solve 14 puzzles, or watch famous games.</li><li>It works with mouse, touch or keyboard, and remembers your game.</li></ul><p class="tech">JavaScript, Canvas, Web Workers, no libraries</p><div class="go"><a class="btn p" href="https://sapna1921157.github.io/mausam-chess/" target="_blank" rel="noopener">Play the game</a><a class="btn" href="https://github.com/Sapna1921157/mausam-chess" target="_blank" rel="noopener">See the code</a></div></div></article>
+<div class="small"><div><p class="at">CDAC Mohali, delivered</p><h3>Government licensing platform</h3><p>Takes applications from submission to a decision. I built the access control, admin dashboards and a normalised database with audit trails.</p><p class="tech">.NET Core MVC, SQL Server</p><p style="margin-top:14px">The real system is confidential, so I made up a similar example: <a href="#demo">try the demo</a>.</p></div>
+<div><p class="at">Delivered</p><h3>VanMitra</h3><p>A civic platform that encourages tree planting. I built the backend for managing content and user activity, plus access control and reports for administrators.</p><p class="tech">.NET Core MVC, SQL Server</p></div></div></div></section>
 
-<section class="band yard" id="skills"><div class="in"><h2>What’s on board</h2><p class="lead">Tap a window to see where I’ve used that skill.</p><div id="coaches"></div><p class="tell" id="tell" aria-live="polite"></p></div></section>
-
-<section class="band dep" id="projects"><div class="in"><h2>Projects on the board</h2><p class="lead">Open a row for the details.</p><div id="deps"></div></div></section>
+<section class="band" id="code"><div class="in"><h2>How I build a feature</h2><p class="lead">Someone in the store room hands out five laptops. Follow that one click through the code. This is sample code, written for this page.</p>
+<div class="steps" role="tablist" aria-label="Parts of the feature" id="steps"></div><div class="walk" id="walk" role="tabpanel"><div><h3 id="wh"></h3><p id="wp"></p></div><pre tabindex="0" aria-label="Sample code"><code id="wc"></code></pre></div></div></section>
 
 <section class="band demo" id="demo"><div class="in" id="play"><h2>Get a work trip approved</h2><p class="lead">Someone wants to travel for work. Their manager and the accounts team must both agree before the ticket is booked. You play all three people. This is a made-up example, built only for this page.</p>
 <button class="btn" type="button" id="watch">Watch how it works</button>
@@ -184,6 +217,14 @@ summary{grid-template-columns:minmax(0,1fr) auto 20px;gap:4px 12px}summary b{gri
 <div class="box" style="margin-top:24px"><h3>Who did what</h3><ol id="log" tabindex="0" aria-label="Record of every action"></ol></div></div></div>
 <div class="know"><div><h3>Role-based access</h3><p>Each person can do only their own job. Try a locked button to see it.</p></div><div><h3>Approval workflow</h3><p>A request moves one step at a time, and can be sent back for changes.</p></div><div><h3>Audit trail</h3><p>“Who did what” records every action, even the blocked ones.</p></div></div>
 <svg id="hand" viewBox="0 0 38 44" aria-hidden="true"><path d="M4 2L4 34L13 27L19 41L26 38L20 24L32 23Z" fill="#fff" stroke="#1b1a17" stroke-width="3" stroke-linejoin="round"/></svg></div></section>
+
+<section class="band" id="journey"><div class="in">
+<h2>Ludhiana to Delhi, by way of Mohali</h2><p class="lead">Choose a station to see what I did there.</p>
+<div class="rail" role="tablist" aria-label="Career stations"><svg id="mini" viewBox="0 0 112 56" aria-hidden="true"><path d="M4 8H84Q104 10 108 40V46H4Z" fill="#c8202b"/><path d="M4 30H106L108 38H4Z" fill="#ffe9b0"/><path d="M12 14H28V26H12ZM34 14H50V26H34ZM56 14H72V26H56ZM80 14H86Q94 16 97 26H80Z" fill="#dff3f2"/><g fill="#2b2b2a"><circle cx="20" cy="48" r="7"/><circle cx="38" cy="48" r="7"/><circle cx="74" cy="48" r="7"/><circle cx="92" cy="48" r="7"/></g></svg></div>
+<div class="stop" id="stop" role="tabpanel" aria-live="polite"></div>
+</div></section>
+
+<section class="band yard" id="skills"><div class="in"><h2>What’s on board</h2><p class="lead">Tap a window to see where I’ve used that skill.</p><div><div id="coaches"></div><p class="tell" id="tell" aria-live="polite"></p></div></div></section>
 
 <section class="band"><div class="in"><h2>Education and certificates</h2><div class="creds">
 <div><h3>B.Tech., Information Technology</h3><p>Guru Nanak Dev Engineering College, 2023. CGPA 8.79 / 10.</p></div>
@@ -223,24 +264,75 @@ tabs.forEach((t,i)=>{t.onclick=()=>visit(i);t.onkeydown=e=>{const d={ArrowRight:
 visit(2);
 
 /* skills */
-const D='MiniERP at DTU',C='CDAC Mohali',W='the Wood-Based Industry Licensing System',V='VanMitra',P='my portfolio website';
-const K={Languages:{'C++':[],JavaScript:[P],TypeScript:[],SQL:[D,W,V]},
+const D='MiniERP at DTU',C='CDAC Mohali',W='a government licensing platform',V='VanMitra',P='my portfolio website';
+const K={Languages:{'C++':[],JavaScript:[D,C,P],TypeScript:[D,C],SQL:[D,W,V]},
 Backend:{'.NET Core MVC':[C,W,V],'Node.js':[D,C],'Express.js':[D],'RESTful API design':[D,C],'MVC architecture':[C,W,V],'Service-oriented layers':[D]},
 Frontend:{Angular:[D,C],HTML5:[P],CSS3:[P],'Responsive UI':[C,P],'Component-based UI':[D]},
 Databases:{'SQL Server (SSMS)':[D,W,V],MySQL:[C],'Schema design':[C,W],Normalisation:[C,W],'Complex joins':[],'Stored procedures':[]},
 Tools:{Git:[C,P],GitHub:[P],Postman:[],'VS Code':[],Figma:[],'Agile delivery':[C],'Code reviews':[C],RBAC:[D,W]}};
 $('coaches').innerHTML=Object.entries(K).map(([g,s])=>`<div class="coach"><h3>${g}</h3><div class="win">${Object.keys(s).map(n=>`<button type="button" data-g="${g}" data-n="${n}" aria-pressed="false">${n}</button>`).join('')}</div></div>`).join('');
 const wins=[...document.querySelectorAll('.win button')];
-const pick=b=>{wins.forEach(x=>x.setAttribute('aria-pressed',x===b));const u=K[b.dataset.g][b.dataset.n],l=u.length>1?u.slice(0,-1).join(', ')+' and '+u.at(-1):u[0];$('tell').innerHTML=`<strong>${b.dataset.n}</strong>: ${l?'used on '+l+'.':'part of my everyday toolkit.'}`};
+const pick=b=>{wins.forEach(x=>x.setAttribute('aria-pressed',x===b));const u=K[b.dataset.g][b.dataset.n],l=u.length>1?u.slice(0,-1).join(', ')+' and '+u.at(-1):u[0];$('tell').innerHTML=`<strong>${b.dataset.n}</strong>: ${l?'used on '+l+'.':'also in my toolkit.'}`};
 wins.forEach(b=>b.onclick=()=>pick(b));pick(wins.find(b=>b.dataset.n==='Angular'));
 
-/* projects */
-$('deps').innerHTML=[
-['MiniERP, departmental ERP','SQL Server, Angular, Node.js, Express.js','In progress',['A modular ERP system for DTU’s R&D department to manage resources and workflows.','RESTful API layer with an Angular frontend and role-based dashboards.']],
-['Wood-Based Industry Licensing','.NET Core MVC, SQL Server','Delivered',['A government licensing platform covering application submission through approval.','Role-based access control, admin dashboards and multi-tier user management.','A normalised relational database supporting complex licensing data and audit trails.']],
-['VanMitra, Plantation Awareness Yojana','.NET Core MVC, SQL Server','Delivered',['Backend modules for a civic platform promoting tree plantation, including content management and user interaction.','Database integration, access control and reporting for administrative users.']],
-['Personal portfolio website','HTML, CSS, JavaScript, GitHub Pages','Live',['A responsive portfolio with interactive components and a mobile-friendly layout.','Continuous deployment through Git on GitHub Pages.']]
-].map((p,i)=>`<details${i?'':' open'}><summary><b>${p[0]}</b><span>${p[1]}</span><em>${p[2]}</em></summary><ul>${p[3].map(x=>`<li>${h(x)}</li>`).join('')}</ul></details>`).join('');
+/* code walk */
+const CODE=[['Screen','Tell the person what happened','The button locks while saving, so nobody submits twice. Success and failure both get a clear message.',
+`issue(item: Item, qty: number) {
+  this.saving = true;
+  this.http
+    .post<Issue>('/api/issues', { itemId: item.id, qty })
+    .pipe(finalize(() => this.saving = false))
+    .subscribe({
+      next: r => this.message = \`Done. \${r.left} left.\`,
+      error: e => this.message = e.error.message
+    });
+}`],['Access','Check the role on the server','Hiding a button isn’t security. The server checks every request, whatever the screen shows.',
+`const allow = (...roles) => (req, res, next) =>
+  roles.includes(req.user.role)
+    ? next()
+    : res.status(403).json({
+        message: 'Your role does not allow this.'
+      });
+
+router.post('/issues',
+  signedIn, allow('storekeeper'), createIssue);`],['API','Trust nothing that comes in','Bad input gets a helpful answer. Each kind of failure has its own status code, so the screen can react properly.',
+`async function createIssue(req, res, next) {
+  const { itemId, qty } = req.body;
+  if (![itemId, qty].every(n => Number.isInteger(n) && n > 0))
+    return res.status(400).json({ message: 'Enter a whole number.' });
+  try {
+    const left = await issueStock(itemId, qty, req.user.id);
+    if (left === null)
+      return res.status(409).json({ message: 'Not enough in stock.' });
+    res.status(201).json({ left });
+  } catch (err) { next(err); }
+}`],['Database','Never give out the last item twice','The check and the subtraction are one statement, so two people can’t take the same stock. The audit record is saved with it, or not at all.',
+`SET XACT_ABORT ON;
+BEGIN TRANSACTION;
+
+UPDATE Stock
+SET Quantity = Quantity - @qty
+OUTPUT inserted.Quantity
+WHERE ItemId = @itemId AND Quantity >= @qty;
+
+IF @@ROWCOUNT = 1
+  INSERT INTO AuditLog (UserId, ItemId, Qty, Action)
+  VALUES (@userId, @itemId, @qty, 'ISSUED');
+
+COMMIT;`],['Test','Prove the awkward case','Anyone can test the happy path. The useful test is the one where something should be refused.',
+`test('refuses when stock is too low', async () => {
+  const res = await request(app)
+    .post('/issues')
+    .set('Authorization', storekeeperToken)
+    .send({ itemId: 7, qty: 999 });
+
+  expect(res.status).toBe(409);
+  expect(res.body.message).toBe('Not enough in stock.');
+});`]];
+const tint=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/('[^'\n]*'|`[^`]*`)|\b(const|async|await|function|return|if|try|catch|this|SET|BEGIN|TRANSACTION|UPDATE|OUTPUT|WHERE|AND|IF|INSERT|INTO|VALUES|COMMIT|ON)\b/g,(m,a)=>`<span class="${a?'s':'k'}">${m}</span>`);
+$('steps').innerHTML=CODE.map((c,i)=>`<button type="button" role="tab" id="cs${i}" aria-controls="walk">${c[0]}</button>`).join('');
+const cs=[...$('steps').children],show=i=>{cs.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1});$('walk').setAttribute('aria-labelledby','cs'+i);$('wh').textContent=CODE[i][1];$('wp').textContent=CODE[i][2];$('wc').innerHTML=tint(CODE[i][3]);if(!calm)$('walk').animate([{opacity:0,transform:'translateX(18px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})};
+cs.forEach((b,i)=>{b.onclick=()=>show(i);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const n=(i+d+5)%5;show(n);cs[n].focus()}}});show(0);
 
 /* workflow demo: step is where the request is, role is who the visitor is playing */
 const R=["Traveller","Manager","Accounts"],WHO=["traveller","manager","accounts team"],JOB=["Wants to go","Agrees to the trip","Approves the cost"];
@@ -294,7 +386,7 @@ finally{clearTimeout(t);clearTimeout(slow);$('send').disabled=false;$('send').te
 $('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(MAIL)}catch{ok=false}$('copy').textContent=ok?'Copied':'Select the address above to copy';setTimeout(()=>$('copy').textContent='Copy email address',2200)};
 
 /* nav highlight */
-const links=[...document.querySelectorAll('nav a')],spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+const links=[...document.querySelectorAll('nav a[href^="#"]')],spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 links.forEach(a=>spy.observe(document.querySelector(a.hash)));
 }
 </script>
