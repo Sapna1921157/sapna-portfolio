@@ -121,7 +121,7 @@ details ul{margin:0;padding:0 24px 20px 40px}details li::marker{color:var(--boar
 .ticket{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:#fff7df;color:#1b1a17;border-radius:12px;box-shadow:12px 12px 0 #0002;margin-top:28px}
 .ticket>*{padding:clamp(20px,3vw,38px)}.ticket aside{border-left:3px dashed #a99c78;display:flex;flex-direction:column;gap:12px}
 .ticket label{display:block;font-weight:700;margin-bottom:14px}.ticket input,.ticket select,.ticket textarea{display:block;width:100%;min-height:48px;margin-top:4px;padding:8px 12px;font-size:17px;font-weight:400;background:#fff;color:#1b1a17;border:2px solid #7d7355;border-radius:6px;color-scheme:light}
-.ticket textarea{resize:vertical;line-height:1.45}#send:disabled{opacity:.65;cursor:wait;transform:none}#sent:empty{display:none}.ticket #sent{outline:none}#sent{margin-top:16px;padding:12px 16px;border-radius:6px;border-left:7px solid #1f9d57;background:#e2f5e8;font-weight:500}#sent.no{border-color:#c8202b;background:#fde5e3}#sent b{display:block;font:700 26px/1.1 Khand,sans-serif}
+.ticket textarea{resize:vertical;line-height:1.45}#send:disabled{opacity:.65;cursor:wait;transform:none}#sent:empty{display:none}.ticket #sent{outline:none}#sent{margin-top:16px;padding:12px 16px;border-radius:6px;border-left:7px solid #1f9d57;background:#e2f5e8;font-weight:500}#sent.wait{border-color:#d9a400;background:#fff1b8}#sent.no{border-color:#c8202b;background:#fde5e3}#sent b{display:block;font:700 26px/1.1 Khand,sans-serif}
 .ticket .btn{border-color:#1b1a17}.ticket .btn.p{border-color:var(--red)}.ticket :focus-visible{outline-color:#b81a25}
 .mail{font-weight:700;overflow-wrap:anywhere}
 footer{padding-block:24px;background:var(--red2);color:#fff}
@@ -284,11 +284,13 @@ $('play').addEventListener('click',e=>{if(e.isTrusted&&e.target!==$('watch')&&$(
 const said=(k,h1,t)=>{const e=$('sent');e.className=k;e.textContent='';const b=document.createElement('b');b.textContent=h1;e.append(b,t);if(!calm)e.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'});e.focus({preventScroll:true});e.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})};
 $('form').onsubmit=async e=>{e.preventDefault();if($('send').disabled)return;const n=$('who').value.trim(),from=$('mailfrom').value.trim(),why=$('why').value,text=$('note').value.trim();
 if(!n||!text){said('no','Almost there','Please fill in your name and your message.');return}
-$('send').disabled=true;$('send').textContent='Sending…';$('sent').textContent='';const stop=new AbortController(),t=setTimeout(()=>stop.abort(),20000);
-try{const r=await fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',signal:stop.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:n,email:from,about:why,message:text,_subject:`Portfolio: ${why} from ${n}`,_template:'table',_honey:$('trap').value})}),j=await r.json();
-if(!r.ok||String(j.success)!=='true')throw 0;$('form').reset();said('','Message sent!',`Thank you, ${n}. I’ll reply to ${from}.`)}
-catch{said('no','Your message wasn’t sent','Nothing you typed is lost. Please try again, or ');const a=document.createElement('a');a.href=`mailto:${MAIL}?subject=${encodeURIComponent(why+' from '+n)}&body=${encodeURIComponent(text+'\n\n'+n)}`;a.textContent='send it from your own email app';$('sent').append(a,'.')}
-finally{clearTimeout(t);$('send').disabled=false;$('send').textContent='Send message'}};
+$('send').disabled=true;$('send').textContent='Sending…';$('sent').textContent='';
+/* the mail service can take over a minute to answer, so wait for it and say so */
+const t0=Date.now(),stop=new AbortController(),t=setTimeout(()=>stop.abort(),115000),slow=setTimeout(()=>said('wait','Still sending…','The mail service is slow right now. This can take up to two minutes. Please keep this page open.'),5000);let refused=false;
+try{const r=await fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',signal:stop.signal,keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:n,email:from,about:why,message:text,_subject:`Portfolio: ${why} from ${n}`,_template:'table',_honey:$('trap').value})});refused=true;const j=await r.json();
+if(!r.ok||String(j.success)!=='true')throw 0;clearTimeout(slow);$('form').reset();said('','Message sent!',`Thank you, ${n}. I’ll reply to ${from}.`)}
+catch{clearTimeout(slow);refused||Date.now()-t0<10000?said('no','Your message wasn’t sent','Nothing you typed is lost. Please try again, or '):said('wait','I can’t confirm it was sent','The mail service didn’t answer, so your message may or may not have reached me. To be sure, please ');const a=document.createElement('a');a.href=`mailto:${MAIL}?subject=${encodeURIComponent(why+' from '+n)}&body=${encodeURIComponent(text+'\n\n'+n)}`;a.textContent='send it from your own email app';$('sent').append(a,'.')}
+finally{clearTimeout(t);clearTimeout(slow);$('send').disabled=false;$('send').textContent='Send message'}};
 $('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(MAIL)}catch{ok=false}$('copy').textContent=ok?'Copied':'Select the address above to copy';setTimeout(()=>$('copy').textContent='Copy email address',2200)};
 
 /* nav highlight */
